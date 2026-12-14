@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 /* After creating your bot with @BotFather, put its link here (used by the Share button). */
-const BOT_LINK="https://t.me/YOUR_BOT_USERNAME";
+const BOT_LINK="https://t.me/TidepoolMergeBot/play";
 const KEY="tidepool-v2",CHUNK=3800;
 const tg=window.Telegram&&window.Telegram.WebApp;
 const inTG=!!(tg&&tg.initData);
