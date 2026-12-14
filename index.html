@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Tidepool Merge</title>
+<meta name="claude:search" content="Tidepool Merge is an idle merge game across four underwater worlds: a tidepool, a coral reef, the deep abyss and a frozen lagoon. Players hatch cute sea creatures, drag matching ones together to evolve them through 48 creatures, and earn coins every second. It has a tutorial, golden creatures, daily quests, levels, treasure bubbles, a 7-day reward calendar, a pearl shop and a prestige reset. A second mode, Voyage, is a level-based match-3 puzzle adventure with a map, goals, lives, boosters and special pieces, like popular mobile puzzle games.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="voyage.css">
+</head>
+<body data-w="0">
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><div class="lvl" id="lvl" title="Player level"><b id="lvlN">1</b></div><h1>Tidepool Merge</h1></div>
+  <div class="bar">
+   <div class="stat"><b id="coins">0</b><span id="rate">0 / sec</span></div>
+   <div class="stat p"><b id="pearls">0</b><span>pearls</span></div>
+   <button class="shopbtn" id="shopBtn">Shop</button>
+   <button class="menubtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+  </div>
+ </header>
+ <nav class="worlds scroll" id="worlds" aria-label="Worlds"></nav>
+ <div class="cols">
+  <section class="play">
+   <div class="goal" id="goal"></div>
+   <div class="tank" id="tank">
+    <div class="grid" id="grid"></div>
+    <div class="hand" id="hand" hidden><svg viewBox="0 0 60 60"><circle cx="22" cy="20" r="14" fill="rgba(255,255,255,.35)"/><path d="M20 12v22l-6-4c-3-2-6 1-4 4l10 12h18c3 0 5-2 5-5V28c0-3-4-4-6-1v-2c0-3-5-4-6-1v-1c0-3-5-4-6 0V12c0-4-5-4-5 0z" fill="#fff" stroke="#123" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+    <div class="tip" id="tip" hidden></div>
+   </div>
+   <div class="hatch">
+    <button class="big" id="hatchBtn">Hatch<small id="hatchCost"></small></button>
+    <div class="auto">Free hatch<span id="autoT"></span><div class="meter"><i id="autoM"></i></div></div>
+   </div>
+   <div class="boost">
+    <button id="adBoost">Watch ad: 2× for 3 min</button>
+    <button id="pearlBoost">5 pearls: 3× for 3 min</button>
+   </div>
+  </section>
+  <section class="side">
+   <div class="panel">
+    <h2>Daily quests <small id="qNote"></small></h2>
+    <div id="quests"></div>
+   </div>
+   <div class="panel">
+    <h2>Upgrades</h2>
+    <div class="ups" id="ups"></div>
+   </div>
+   <div class="panel">
+    <h2 id="dexTitle">Creatures</h2>
+    <div class="dex" id="dex"></div>
+   </div>
+   <button class="prest" id="prestBtn"></button>
+   <p class="note">Drag matching creatures together to evolve them. Tap creatures for bonus coins and pop the treasure bubbles. Play Voyage puzzle levels for coins, pearls and boosters. Progress saves to your Telegram account. Ads and purchases are placeholders for now and cost nothing.</p>
+  </section>
+ </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="tg.js"></script>
+</body>
+</html>
