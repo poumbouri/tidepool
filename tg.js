@@ -19,9 +19,13 @@ try{tg.setHeaderColor("#0a3550");tg.setBackgroundColor("#06243a")}catch(e){}
 try{if(tg.isVersionAtLeast("8.0")&&tg.platform!=="tdesktop"&&tg.platform!=="macos"&&tg.platform!=="web"&&tg.platform!=="weba")tg.requestFullscreen()}catch(e){}
 const hap=tg.HapticFeedback;
 window.TPNative={ads:false,haptic(strong){try{hap.impactOccurred(strong?"medium":"light")}catch(e){}}};
+/* ---------- invites: your share link carries your player id; friends who open it get a welcome gift ---------- */
+const me=tg.initDataUnsafe&&tg.initDataUnsafe.user,myRef=me&&me.id?"ref_"+me.id:"";
+window.TPInviteLink=BOT_LINK+(myRef?"?startapp="+myRef:"");
+const sp=tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
+if(sp&&/^ref_\d+$/.test(sp)&&sp!==myRef)window.TPInvite={from:sp.slice(4)};
 window.TPShare=text=>{
- if(BOT_LINK.includes("YOUR_BOT")){try{navigator.clipboard.writeText(text)}catch(e){}return}
- tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(BOT_LINK)+"&text="+encodeURIComponent(text))};
+ tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(window.TPInviteLink)+"&text="+encodeURIComponent(text))};
 
 /* ---------- cloud save: progress follows the player to every device ---------- */
 const cloud=tg.CloudStorage&&tg.isVersionAtLeast("6.9")?tg.CloudStorage:null;

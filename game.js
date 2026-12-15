@@ -225,7 +225,7 @@ function discover(w,t){const W=S.W[w];if(t>W.best)W.best=t;if(W.found.includes(t
  W.found.push(t);S.pearls+=3;SND.found();track("discover",{world:w,tier:t});drawDex();
  const text=`I just discovered ${nameOf(w,t)} in Tidepool Merge!`;
  modal(`${sprite(w,t).replace("<svg",'<svg class="hero"')}<h3>New creature: ${nameOf(w,t)}</h3><p>Earns ${fmt(income(w,t))} coins a second. +3 pearls for the discovery.</p><div class="row"><button id="mOk">Amazing</button><button class="alt" id="mShare">Share</button></div>`,
-  {mOk:null,mShare:()=>{track("share",{tier:t});if(window.TPShare){TPShare(text);return}navigator.clipboard.writeText(text).then(()=>toast("Copied. Paste it to a friend!"),()=>toast("Copying isn't allowed here"))}});
+  {mOk:null,mShare:()=>{track("share",{tier:t});shareInvite(text)}});
  if(t===MAX)worldComplete(w)}
 function worldComplete(w){S.pearls+=25;const next=w+1<WORLDS.length;if(next)S.unlocked=Math.max(S.unlocked,w+2);track("world_complete",{world:w});
  setTimeout(()=>{SND.world();confetti()},300);
@@ -271,15 +271,15 @@ function openShop(){track("shop_open");
 $("shopBtn").onclick=openShop;
 function openMenu(){const st=S.st,mins=Math.round((Date.now()-S.started)/60000);
  modal(`<h3>Menu</h3><div class="stats"><span>Level</span><b>${S.lvl}</b><span>Merges</span><b>${fmt(st.merges)}</b><span>Hatches</span><b>${fmt(st.hatches)}</b><span>Golden creatures</span><b>${st.golds}</b><span>Treasure chests</span><b>${st.chests}</b><span>Tide Resets bonus</span><b>+${S.prest*50}%</b><span>Daily streak</span><b>${S.streak} days</b><span>Playing since</span><b>${mins<120?mins+" min":Math.round(mins/60)+" h"} ago</b></div>
-  <div class="row"><button id="mSnd">${S.muted?"Turn sound on":"Turn sound off"}</button><button class="alt" id="mMus">${S.music===false?"Turn music on":"Turn music off"}</button><button class="alt" id="mHow">How to play</button>${window.TPNative&&TPNative.privacy?'<button class="alt" id="mPriv">Privacy and ad choices</button>':""}<button class="alt" id="mReset">Reset all progress</button><button class="alt" id="mMenuX">Close</button></div>`,
-  {mSnd:()=>{S.muted=!S.muted;if(S.muted)stopMusic();else unlockAudio();save();toast(S.muted?"Sound off":"Sound on")},mMus:()=>{S.music=S.music===false;if(S.music===false)stopMusic();else unlockAudio();save();toast(S.music===false?"Music off":"Music on")},mHow:howTo,mPriv:()=>TPNative.privacy(),mReset:confirmReset,mMenuX:null})}
+  <div class="row"><button id="mInv">Invite friends</button><button class="alt" id="mSnd">${S.muted?"Turn sound on":"Turn sound off"}</button><button class="alt" id="mMus">${S.music===false?"Turn music on":"Turn music off"}</button><button class="alt" id="mHow">How to play</button>${window.TPNative&&TPNative.privacy?'<button class="alt" id="mPriv">Privacy and ad choices</button>':""}<button class="alt" id="mReset">Reset all progress</button><button class="alt" id="mMenuX">Close</button></div>`,
+  {mInv:openInvite,mSnd:()=>{S.muted=!S.muted;if(S.muted)stopMusic();else unlockAudio();save();toast(S.muted?"Sound off":"Sound on")},mMus:()=>{S.music=S.music===false;if(S.music===false)stopMusic();else unlockAudio();save();toast(S.music===false?"Music off":"Music on")},mHow:howTo,mPriv:()=>TPNative.privacy(),mReset:confirmReset,mMenuX:null})}
 function howTo(){modal(`<h3>How to play</h3><p style="text-align:left">1. Tap <b>Hatch</b> to get a creature. One also hatches free every few seconds.<br>2. <b>Drag</b> a creature onto an identical one to evolve it into the next creature.<br>3. Every creature earns coins each second; bigger ones earn 3× more.<br>4. Spend coins on <b>upgrades</b> and on more pool space.<br>5. Find all 12 creatures to open the next world.<br>6. Pop treasure bubbles, finish daily quests and come back every day for gifts.</p><div class="row"><button id="mHowX">Got it</button></div>`,{mHowX:null})}
 function confirmReset(){modal(`<h3>Reset everything?</h3><p>This deletes all creatures, worlds, pearls and levels. It can't be undone.</p><div class="row"><button class="danger" id="mRy">Yes, delete my progress</button><button class="alt" id="mRn">Keep my progress</button></div>`,
  {mRy:()=>{try{localStorage.removeItem(KEY);localStorage.removeItem("tidepool-v1")}catch(e){}S=fresh();S.lastDay=today();S.streak=1;newQuests();drawAll();save();toast("Fresh start")},mRn:null})}
 $("menuBtn").onclick=openMenu;
 $("prestBtn").onclick=()=>{const g=prestGain();if(g<1)return;
  modal(`<h3>Tide Reset?</h3><p>Your pools, coins and upgrades reset. You keep pearls, levels, discoveries and unlocked worlds, and gain <b>+${g*50}% income</b> on every run after this.</p><div class="row"><button id="mYes">Reset the tide</button><button class="alt" id="mNo2">Keep playing</button></div>`,
-  {mYes:()=>{track("prestige",{gain:g});const keep={pearls:S.pearls,prest:S.prest+g,lastDay:S.lastDay,streak:S.streak,adReady:S.adReady,unlocked:S.unlocked,lvl:S.lvl,xp:S.xp,tut:3,q:S.q,qDay:S.qDay,qBonus:S.qBonus,st:S.st,muted:S.muted,music:S.music,started:S.started,vy:S.vy};
+  {mYes:()=>{track("prestige",{gain:g});const keep={pearls:S.pearls,prest:S.prest+g,lastDay:S.lastDay,streak:S.streak,adReady:S.adReady,unlocked:S.unlocked,lvl:S.lvl,xp:S.xp,tut:3,q:S.q,qDay:S.qDay,qBonus:S.qBonus,st:S.st,muted:S.muted,music:S.music,started:S.started,vy:S.vy,invited:S.invited,shareDay:S.shareDay};
    const found=S.W.map(W=>W.found);S=Object.assign(fresh(),keep);S.W.forEach((W,i)=>W.found=found[i]);confetti();SND.world();drawAll();save();toast(`Income bonus is now +${S.prest*50}%`)},mNo2:null})};
 
 /* ============ TREASURE BUBBLES ============ */
@@ -354,8 +354,31 @@ function welcome(){const day=today();
  if(away>60&&earned>1)modal(`<h3>Welcome back</h3><p>Your creatures earned ${fmt(earned)} coins while you were away.</p><div class="row"><button id="mOff2">Watch ad: collect ${fmt(earned*2)}</button><button class="alt" id="mOff">Collect ${fmt(earned)}</button></div>`,
   {mOff:()=>{S.coins+=earned;SND.coin()},mOff2:()=>showAd("offline",()=>{S.coins+=earned*2;SND.coin()})});
 }
+/* ============ INVITES ============
+   Friends who open the game from your invite link get a welcome gift; you get pearls for sharing (once a day).
+   In Telegram the link carries your player id (t.me/...?startapp=ref_<id>), set up by tg.js. */
+const INVITE_GIFT=15,SHARE_PEARLS=3;
+const WEB_URL="https://poumbouri.github.io/tidepool/";
+function inviteLink(){return window.TPInviteLink||WEB_URL+"?ref=friend"}
+function shareInvite(text){
+ const t=text||"Come play Tidepool Merge with me! Merge cute sea creatures and beat 120+ puzzle levels 🐙";
+ const reward=()=>{if(S.shareDay===today())return;S.shareDay=today();S.pearls+=SHARE_PEARLS;drawAll();save();setTimeout(()=>toast(`Thanks for sharing! +${SHARE_PEARLS} pearls`),400)};
+ track("invite");
+ if(window.TPShare){TPShare(t);reward();return}
+ if(navigator.share){navigator.share({text:t,url:inviteLink()}).then(reward,()=>{});return}
+ navigator.clipboard.writeText(t+" "+inviteLink()).then(()=>{toast("Link copied. Paste it to a friend!");reward()},()=>toast("Copying isn't allowed here"))}
+function openInvite(){const got=S.shareDay===today();
+ modal(`<h3>Invite friends</h3><p>Send your friends your invite link:</p><ul class="inv"><li><b>Your friend</b> gets a welcome gift of ${INVITE_GIFT} pearls when they start playing.</li><li><b>You</b> get ${SHARE_PEARLS} pearls for sharing${got?" (collected today, more tomorrow)":", once a day"}.</li></ul><div class="row"><button id="mInvGo">Share invite</button><button class="alt" id="mInvX">Close</button></div>`,
+  {mInvGo:()=>shareInvite(),mInvX:null})}
+function inviteGift(){
+ let inv=window.TPInvite;
+ if(!inv){try{if(new URLSearchParams(location.search).get("ref"))inv={from:"web"}}catch(e){}}
+ if(!inv||S.invited||S.lvl>5)return;
+ S.invited=1;S.pearls+=INVITE_GIFT;track("invited",{from:inv.from==="web"?"web":"telegram"});
+ modal(`<h3>A gift from your friend! 🎁</h3><p>You were invited to Tidepool Merge. Here are ${INVITE_GIFT} pearls to get you started.</p><div class="row"><button id="mGift">Collect</button></div>`,
+  {mGift:()=>{SND.chest();drawAll();save()}})}
 if(S.qDay!==today())newQuests();
-drawAll();welcome();save();requestAnimationFrame(tick);
+drawAll();welcome();inviteGift();save();requestAnimationFrame(tick);
 track("session_start",{lvl:S.lvl,worlds:S.unlocked});
 window.TP={get S(){return S},set S(v){S=v},drawAll,save,sprite,fmt,modal,toast,steady,addXP,SND,tone,seq,burst,confetti,showAd,drawQuests,drawStats,goldenEgg:()=>spawn(S.cur,S.W[S.cur].hat+2,true)>=0,closeTop:()=>{if(!mOpen)return false;const a=$("card").querySelector("button.alt")||$("card").querySelector("button");if(a)a.click();return true}};
 }
