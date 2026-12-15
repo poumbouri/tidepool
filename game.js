@@ -1,7 +1,7 @@
 /* Studio intro: shown while the game loads, then fades out (tap to skip). */
 (function(){const el=document.getElementById("studio");if(!el)return;let done=false;
  const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),500)};
- setTimeout(end,2200);el.addEventListener("pointerdown",end);})();
+ setTimeout(end,2900);el.addEventListener("pointerdown",end);})();
 /* Tidepool Merge: game logic. Sections: data, save, economy, art, sound/fx, render, actions, drag, loop, welcome. */
 {
 "use strict";

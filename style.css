@@ -129,24 +129,29 @@ h2 small{font-size:13px;color:var(--mute);font-weight:400}
 @media(max-width:400px){.dex{grid-template-columns:repeat(4,minmax(0,1fr))}.auto{width:100px}.bar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:6px}.shopbtn{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*:not(.bubble){animation:none!important;transition:none!important}.hand{transform:translate(var(--ax),var(--ay))}}
 
-/* ---------- Studio intro (Poumbouri Games) ---------- */
-.studio{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer;
- background:radial-gradient(120% 80% at 50% 40%,#0d3d5e 0%,#06243a 55%,#03141f 100%);
- transition:opacity .45s ease,visibility .45s;-webkit-tap-highlight-color:transparent}
+/* ---------- Studio intro: Poumbouri Games (arcade "Pad") ---------- */
+.studio{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+ background:linear-gradient(#141029,#1c1438 60%,#2a1840);-webkit-tap-highlight-color:transparent;
+ transition:opacity .45s ease,visibility .45s;animation:stOn .5s steps(4) both}
+.studio::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px)}
 .studio.out{opacity:0;visibility:hidden;pointer-events:none}
-.studio-in{display:flex;flex-direction:column;align-items:center;text-align:center}
-.studio-logo{width:min(34vw,150px);height:auto;filter:drop-shadow(0 10px 30px rgba(63,212,228,.35));
- animation:stdPop .7s cubic-bezier(.2,1.6,.4,1) both}
-.studio-name{margin-top:22px;font:700 clamp(30px,8vw,48px)/1 Fredoka,system-ui,sans-serif;letter-spacing:.08em;color:#fff;
- animation:stdUp .6s .35s ease-out both}
-.studio-sub{margin-top:10px;font:600 clamp(13px,3.4vw,18px)/1 Fredoka,system-ui,sans-serif;letter-spacing:.6em;padding-left:.6em;color:#ffd166;
- animation:stdUp .6s .55s ease-out both}
-.studio-wave{animation:stdWave 2.4s linear infinite}
-.studio-wave.w2{animation-duration:3.2s;animation-direction:reverse}
-.studio-b{animation:stdBub 1.8s ease-in infinite;transform-box:fill-box;transform-origin:center}
-.studio-b.b2{animation-delay:.6s}
-@keyframes stdPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
-@keyframes stdUp{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
-@keyframes stdWave{to{transform:translateX(-60px)}}
-@keyframes stdBub{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.studio-logo,.studio-name,.studio-sub,.studio-wave,.studio-b{animation:none}}
+.st-grid{position:absolute;left:-50%;right:-50%;bottom:0;height:34%;pointer-events:none;transform:perspective(240px) rotateX(55deg);transform-origin:bottom;
+ background:repeating-linear-gradient(90deg,rgba(255,61,139,.14) 0 2px,transparent 2px 40px),repeating-linear-gradient(0deg,rgba(255,61,139,.14) 0 2px,transparent 2px 26px)}
+.studio-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.st-pad{width:min(58vw,260px);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(139,108,255,.27));
+ animation:stDrop .6s .25s cubic-bezier(.3,1.5,.5,1) both}
+.st-eyes{transform-box:fill-box;transform-origin:center;animation:stBlink 2.6s .9s both}
+.st-pup{animation:stLook 2.6s .9s steps(1) both}
+.st-name{width:min(84vw,380px);height:auto;margin-top:clamp(20px,4vh,32px);filter:drop-shadow(0 4px 0 rgba(0,0,0,.55))}
+.st-games{width:min(46vw,190px);height:auto;margin-top:14px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55));animation:stFade .3s 1.6s both}
+.st-name g{animation:stType .01s both;animation-delay:calc(.8s + var(--i) * .07s)}
+.st-start{margin-top:clamp(18px,3.5vh,28px);font:700 14px/1 Fredoka,system-ui,sans-serif;letter-spacing:.3em;padding-left:.3em;color:#ffe48a;
+ animation:stFade .3s 1.85s both,stBlinkTxt 1s 2.2s steps(1) infinite}
+@keyframes stOn{0%{filter:brightness(3) contrast(.3);opacity:0}50%{opacity:1}100%{filter:none}}
+@keyframes stDrop{0%{transform:translateY(-60vh)}100%{transform:none}}
+@keyframes stType{from{opacity:0}to{opacity:1}}
+@keyframes stFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes stBlink{0%,30%,36%,100%{transform:none}33%{transform:scaleY(.12)}}
+@keyframes stLook{0%{transform:none}40%{transform:translateX(-4px)}60%{transform:translateX(4px)}80%{transform:none}}
+@keyframes stBlinkTxt{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.studio,.st-pad,.st-eyes,.st-pup,.st-games,.st-name g,.st-start{animation:none}}
